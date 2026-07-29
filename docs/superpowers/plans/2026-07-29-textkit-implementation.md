@@ -198,7 +198,7 @@ def test_longest_words_returns_all_ties_sorted_alphabetically():
 
 
 def test_longest_words_deduplicates_repeated_longest_word():
-    assert longest_words(["wow", "wow", "cat"]) == ["wow"]
+    assert longest_words(["wow", "wow", "hi"]) == ["wow"]
 
 
 def test_longest_words_empty_list_returns_empty_list():
