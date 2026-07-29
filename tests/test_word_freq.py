@@ -18,3 +18,8 @@ def test_top_words_respects_n_limit_after_sorting():
 
 def test_top_words_empty_list_returns_empty_list():
     assert top_words([], n=10) == []
+
+
+def test_top_words_default_n_is_10():
+    words = [str(i) for i in range(20)]
+    assert len(top_words(words)) == 10
