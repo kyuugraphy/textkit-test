@@ -48,7 +48,7 @@ def main() -> None:
     try:
         with open(args.path, "r", encoding="utf-8") as f:
             text = f.read()
-    except OSError as e:
+    except (OSError, UnicodeDecodeError) as e:
         print(f"Error: could not read file '{args.path}': {e}", file=sys.stderr)
         sys.exit(1)
 

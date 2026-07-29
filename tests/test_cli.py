@@ -49,3 +49,16 @@ def test_main_missing_file_prints_error_and_exits_1(capsys, monkeypatch):
     assert exc_info.value.code == 1
     captured = capsys.readouterr()
     assert "Error" in captured.err
+
+
+def test_main_invalid_utf8_prints_error_and_exits_1(tmp_path, capsys, monkeypatch):
+    sample = tmp_path / "invalid.txt"
+    sample.write_bytes(b"\xff\xfe\x00\x01")
+    monkeypatch.setattr(sys, "argv", ["textkit", str(sample)])
+
+    with pytest.raises(SystemExit) as exc_info:
+        main()
+
+    assert exc_info.value.code == 1
+    captured = capsys.readouterr()
+    assert "Error" in captured.err
