@@ -35,6 +35,13 @@ longest-word, and palindrome analysis (e.g. `"Don't"` → `dont`,
 `"word,"` → `word`). This is case-insensitive and punctuation-insensitive
 throughout.
 
+**Known limitation:** punctuation stripping uses `string.punctuation`
+(ASCII only). Non-ASCII punctuation — curly quotes/smart apostrophes
+(`'` `'` `"` `"`), em/en dashes, etc. — is not stripped, so a word wrapped
+in smart quotes or using a curly apostrophe won't tokenize the same as its
+ASCII-punctuated form. Accepted as out of scope for this pilot; textkit
+targets ASCII-punctuated plain text.
+
 ## Components
 
 ### `textkit/tokenize.py`
